@@ -1,0 +1,8 @@
+{
+  "name": "AI-Based Tower of Hanoi Puzzle Solver",
+  "description": "Interactive educational AI search solver comparing Breadth-First Search (BFS), Depth-First Search (DFS), and Iterative Deepening Search (IDS) on the Tower of Hanoi puzzle.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

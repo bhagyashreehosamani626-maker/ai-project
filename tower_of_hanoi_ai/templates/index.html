@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HANOI AI | Intelligent Tower of Hanoi Puzzle Solver</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="#home" class="brand" data-page="home">HANOI AI</a>
+      <nav class="nav-links" id="nav-links">
+        <a href="#home" data-page="home" class="active">Home</a>
+        <a href="#solver" data-page="solver">Puzzle Solver</a>
+        <a href="#algorithms" data-page="algorithms">AI Algorithms</a>
+        <a href="#performance" data-page="performance">Performance</a>
+        <a href="#history" data-page="history">Solution History</a>
+      </nav>
+      <button type="button" class="btn btn-primary" data-page="solver">Start Solving</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Page 1: Home -->
+    <section id="page-home" class="page active">
+      <div class="hero">
+        <div class="container hero-grid">
+          <div>
+            <p class="kicker">HANOI AI · Artificial Intelligence (BCS515B)</p>
+            <h1>Intelligent Tower of Hanoi Puzzle Solver</h1>
+            <p class="lead">
+              Explore Artificial Intelligence Search Algorithms Through Interactive Puzzle Solving.
+            </p>
+            <div class="hero-actions">
+              <button type="button" class="btn btn-primary" data-page="solver">Start Solving</button>
+              <button type="button" class="btn btn-secondary" data-page="algorithms">Explore Algorithms</button>
+            </div>
+          </div>
+          <div class="hero-visual">
+            <div class="mini-stage">
+              <div class="mini-rod"><div class="disk d3"></div><div class="disk d2"></div><div class="disk d1"></div><span>Rod A</span></div>
+              <div class="mini-rod"><span>Rod B</span></div>
+              <div class="mini-rod"><span>Rod C</span></div>
+            </div>
+            <p class="formula-note">Optimal Moves Formula: <code>2^n - 1</code></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Page 2: Interactive Puzzle Solver -->
+    <section id="page-solver" class="page section">
+      <div class="container">
+        <h2>Interactive Puzzle Solver</h2>
+        <div class="solver-grid">
+          <div class="panel">
+            <h3>Puzzle Configuration</h3>
+            <label for="disk-count">Number of Disks (1–10)</label>
+            <input type="number" id="disk-count" min="1" max="10" value="3" />
+
+            <label for="algorithm-select">Search Algorithm</label>
+            <select id="algorithm-select">
+              <option value="BFS">Breadth-First Search (BFS)</option>
+              <option value="DFS">Depth-First Search (DFS)</option>
+              <option value="IDS">Iterative Deepening Search (IDS)</option>
+            </select>
+
+            <label for="max-states-select">Search State Limit</label>
+            <select id="max-states-select">
+              <option value="25000">25,000 states</option>
+              <option value="100000">100,000 states</option>
+              <option value="250000" selected>250,000 states</option>
+              <option value="500000">500,000 states</option>
+            </select>
+
+            <div class="btn-row">
+              <button id="solve-btn" class="btn btn-primary">Start Solving</button>
+              <button id="reset-btn" class="btn btn-secondary">Reset</button>
+            </div>
+            <div class="btn-row">
+              <button id="manual-toggle-btn" class="btn btn-outline">Enable Manual Mode</button>
+              <button id="export-csv-btn" class="btn btn-outline" disabled>Download CSV</button>
+            </div>
+            <p id="status-banner" class="status-banner"></p>
+          </div>
+
+          <div class="panel stage-panel">
+            <div class="stage-meta">
+              <span id="move-counter">Move: 0 / 0</span>
+              <span id="state-tuple">State: ('A', 'A', 'A')</span>
+              <span id="optimal-formula">Optimal (2^3 - 1): 7</span>
+            </div>
+            <div id="hanoi-stage" class="hanoi-stage"></div>
+            <div class="playback-controls">
+              <button id="play-btn" class="btn btn-primary">Play</button>
+              <button id="pause-btn" class="btn btn-secondary">Pause</button>
+              <button id="prev-btn" class="btn btn-outline">Previous Move</button>
+              <button id="next-btn" class="btn btn-outline">Next Move</button>
+              <label class="speed-label">Speed: <span id="speed-value">1.0x</span>
+                <input type="range" id="speed-slider" min="0.5" max="4" step="0.5" value="1" />
+              </label>
+            </div>
+          </div>
+        </div>
+        <div id="metrics-summary" class="metrics-grid"></div>
+      </div>
+    </section>
+
+    <!-- Page 3: AI Algorithms Explorer -->
+    <section id="page-algorithms" class="page section">
+      <div class="container">
+        <h2>AI Algorithms Explorer</h2>
+        <div id="algorithms-grid" class="algo-grid"></div>
+      </div>
+    </section>
+
+    <!-- Page 4: Performance Analytics -->
+    <section id="page-performance" class="page section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Performance Analytics</h2>
+            <p class="hint">Compares BFS, DFS, and IDS using real Python backend execution.</p>
+          </div>
+          <button id="compare-btn" class="btn btn-primary">Compare All</button>
+        </div>
+        <div class="panel table-panel">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Algorithm</th>
+                  <th>Solution Status</th>
+                  <th>Total Moves</th>
+                  <th>Execution Time (ms)</th>
+                  <th>Expanded States</th>
+                  <th>Generated States</th>
+                  <th>Memory Metric</th>
+                </tr>
+              </thead>
+              <tbody id="compare-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+        <div class="charts-grid">
+          <div class="panel"><canvas id="timeChart"></canvas></div>
+          <div class="panel"><canvas id="expandedChart"></canvas></div>
+          <div class="panel"><canvas id="generatedChart"></canvas></div>
+          <div class="panel"><canvas id="movesChart"></canvas></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Page 5: Solution History -->
+    <section id="page-history" class="page section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Solution History</h2>
+            <p id="history-meta" class="hint">Run the solver to inspect the full step-by-step sequence.</p>
+          </div>
+          <button id="history-csv-btn" class="btn btn-primary" disabled>Download CSV</button>
+        </div>
+        <div class="panel table-panel">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Step #</th>
+                  <th>Disk #</th>
+                  <th>Source Rod</th>
+                  <th>Destination Rod</th>
+                  <th>Current State</th>
+                </tr>
+              </thead>
+              <tbody id="steps-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="{{ url_for('static', filename='js/animation.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/comparison.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
